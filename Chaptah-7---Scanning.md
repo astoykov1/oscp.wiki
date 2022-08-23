@@ -63,7 +63,7 @@
 
 - NSE scripts
 
-`ls -l /usr/share/nmap/scripts/nfs* `\
+`ls -l /usr/share/nmap/scripts/nfs* `
 
 `nmap -p 111 --script nfs* 10.11.1.72`
 
@@ -73,7 +73,7 @@
 `cd home/ && ls`
 
 
-`cd marcus `\
+`cd marcus `
 `ls -la `
 
 `sudo adduser pwn `\
