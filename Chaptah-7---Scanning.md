@@ -119,5 +119,96 @@
 `s.close() `
 
 
+7.6 SNMP Enumeration 
+
+ 
+
+- Simple Network Management Protocol (SNMP) is not well-understood 
+
+- This often results in SNMP misconfigurations 
+
+- Which can result in significant information leakage 
+
+- SNMP is based on UDP 
+
+ 
+
+ 
+
+7.6.1 The SNMP MIB Tree  
+
+- SNMP Management Information Base (MIB) is a database  
+
+- Containing information related to network management 
 
 
+`1.3.6.1.2.1.25.1.6.0 System Processes `
+
+`1.3.6.1.2.1.25.4.2.1.2 Running Programs `
+
+`1.3.6.1.2.1.25.4.2.1.4 Processes Path `
+
+`1.3.6.1.2.1.25.2.3.1.4 Storage Units `
+
+`1.3.6.1.2.1.25.6.3.1.2 Software Name `
+
+`1.3.6.1.4.1.77.1.2.25 User Accounts `
+
+`1.3.6.1.2.1.6.13.1.3 TCP Local Ports `
+
+ 
+7.6.2 Scanning for SNMP 
+
+ 
+- To scan for open SNMP ports, we can run nmap 
+
+ 
+`sudo nmap -sU --open -p 161 10.1.1.1-254 -oG open-snmp.txt `
+ 
+`onesixtyone -c community -i ips `
+
+
+7.6.3.1 Enumerating the Entire MIB Tree 
+
+- Using some of the MIB list provided can attempt to enumerate their corresponding values 
+
+`snmpwalk -c public -v1 -t 10 10.11.1.14 `
+
+`snmpwalk -c public -v1 10.11.1.14 1.3.6.1.4.1.77.1.2.25 `
+
+
+7.6.3.3 Enumerating Running Windows Processes  
+
+- This example enumerates the running Windows processes 
+
+`snmpwalk -c public -v1 10.11.1.73 1.3.6.1.2.1.25.4.2.1.2 `
+
+
+
+7.6.3.4 Enumerating Open TCP Ports 
+
+- This example enumerates the open TCP ports 
+
+`snmpwalk -c public -v1 10.11.1.14 1.3.6.1.2.1.6.13.1.3 `
+
+
+7.6.3.5 Enumerating Installed Software 
+
+ - This example enumerates installed software 
+
+`snmpwalk -c public -v1 10.11.1.50 1.3.6.1.2.1.25.6.3.1.2 `
+
+
+8.3 Vulnerability Scanning with Nmap 
+
+- NSE scripts useful 
+- Directory has  /usr/share/nmap/scripts/ 
+
+`cd /usr/share/nmap/scripts/ `
+
+`head -n 5 script.db Entry { filename = "acarsd-info.nse", categories = { "discovery", "safe", } } Entry { filename = "address-info.nse", categories = { "default", "safe", } } Entry { filename = "afp-brute.nse", categories = { "brute", "intrusive", } } Entry { filename = "afp-ls.nse", categories = { "discovery", "safe", } } Entry { filename = "afp-path-vuln.nse", categories = { "exploit", "intrusive", "vuln", `
+
+`cat script.db | grep '"vuln"\|"exploit"' Entry { filename = "afp-path-vuln.nse", categories = { "exploit", "intrusive", "vuln", Entry { filename = "clamav-exec.nse", categories = { "exploit", "vuln", } } Entry { filename = "distcc-cve2004-2687.nse", categories = { "exploit", "intrusive", " Entry { filename = "ftp-proftpd-backdoor.nse", categories = { "exploit", "intrusive", Entry { filename = "ftp-vsftpd-backdoor.nse", categories = { "exploit", "intrusive", " `
+
+
+`sudo nmap --script vuln 10.11.1.10 `
