@@ -47,7 +47,7 @@
 
 - NSE scripts
 
-`ls -l /usr/share/nmap/scripts/smb*  `\
+`ls -l /usr/share/nmap/scripts/smb*`\
 `nmap -v -p 139, 445 --script=smb-os-discovery 10.11.1.227`\
 `nmap -v -p 139,445 --script=smb-vuln-ms08-067 --script-args=unsafe=1 10.11.1.5 `
 
@@ -95,9 +95,9 @@
 `#!/usr/bin/python `\
 `import socket `\
 `import sys `\
-`if len(sys.argv) != 2: `\
-`print "Usage: vrfy.py "  `\
-`sys.exit(0) `\
+`if len(sys.argv) != 2:`\
+`print "Usage: vrfy.py "`\
+`sys.exit(0) `
 
 `# Create a Socket `\
 `s = socket.socket(socket.AF_INET, socket.SOCK_STREAM) `\
