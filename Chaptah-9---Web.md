@@ -1,6 +1,3 @@
-
-# Web Pentesting
-
 9.4.2.4 Stealing Cookies and Session Information 
 
 - Script redirect attacker
